@@ -137,8 +137,11 @@ class H(BaseHTTPRequestHandler):
     options=[]
     for v in s['releases'].get(pkg,{}):
      if ver(v)>ver(es[0]['version']):
-      score=sum(weight(e,b['day']) for e in es if not inside(v,s['advisories'][e['advisory_id']]))
-      if score:options.append((-score,ver(v),v))
+      closed=[e for e in es if not inside(v,s['advisories'][e['advisory_id']])]
+      # Eligibility depends on closure, even when severity and weight are zero.
+      if closed:
+       score=sum(weight(e,b['day']) for e in closed)
+       options.append((-score,ver(v),v))
     if options:
      score,_,v=min(options);choices.append((score,did,pkg,v))
    ups=[dict(deployment_id=d,package=pkg,version=v) for _,d,pkg,v in sorted(choices)[:b['slots']]];plan=dict(b,upgrades=ups);s['plans'][str(b['day'])]=plan;return 201,{'plan':copy.deepcopy(plan)}

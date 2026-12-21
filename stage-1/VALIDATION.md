@@ -13,3 +13,9 @@ Official isolated command (from kit directory):
 Blocked before service build: Docker Hub python:3.12-slim authorization deadline exceeded. Earlier attempt hit sandbox Docker activity write permissions. No official API pass claimed. Concurrency, abrupt restart durability, volume latency and full contract remain for independent verification.
 
 Implementation uses a serialized request lock and synchronous SQLite transaction before responses. Planner ranks package upgrade candidates by total currently closed weighted exposure, choosing the oldest version on equal benefit.
+
+## Zero-weight closure correction
+
+Planner eligibility now requires at least one closed exposure, independently of its weight; weighted benefit remains the ranking criterion.
+
+Reproduce from result: `python3 stage-1/check_planner.py`. Passed zero and positive severity, zero slots, closed maintenance window, no fixing release, and scan nonmutation. `python3 -m py_compile stage-1/server.py` also passed. Independent verifier owns the official isolated harness retry; no duplicate harness run was started for this correction.
