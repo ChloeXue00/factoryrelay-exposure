@@ -1,0 +1,356 @@
+[
+  {
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "path": "/_test/reset",
+    "status": 204,
+    "response": null
+  },
+  {
+    "path": "/releases",
+    "status": 201,
+    "response": {
+      "release": {
+        "package": "p",
+        "version": "1.0.0",
+        "day": 0
+      }
+    }
+  },
+  {
+    "path": "/releases",
+    "status": 201,
+    "response": {
+      "release": {
+        "package": "p",
+        "version": "2.0.0",
+        "day": 0
+      }
+    }
+  },
+  {
+    "path": "/advisories",
+    "status": 201,
+    "response": {
+      "advisory": {
+        "advisory_id": "a",
+        "package": "p",
+        "ranges": [
+          {
+            "introduced": null,
+            "fixed": "2.0.0"
+          }
+        ],
+        "severity": 0,
+        "likelihood": 1,
+        "published_day": 0,
+        "exploited_day": null
+      }
+    }
+  },
+  {
+    "path": "/deployments/d/scans",
+    "status": 200,
+    "response": {
+      "deployment": {
+        "deployment_id": "d",
+        "team_id": "t",
+        "criticality": 1,
+        "windows": [
+          0
+        ],
+        "packages": [
+          {
+            "package": "p",
+            "version": "1.0.0"
+          }
+        ],
+        "last_scan_day": 0
+      }
+    }
+  },
+  {
+    "path": "/deployments/d-/scans",
+    "status": 200,
+    "response": {
+      "deployment": {
+        "deployment_id": "d-",
+        "team_id": "t",
+        "criticality": 1,
+        "windows": [
+          0
+        ],
+        "packages": [
+          {
+            "package": "p",
+            "version": "1.0.0"
+          }
+        ],
+        "last_scan_day": 0
+      }
+    }
+  },
+  {
+    "path": "/deployments/d./scans",
+    "status": 200,
+    "response": {
+      "deployment": {
+        "deployment_id": "d.",
+        "team_id": "t",
+        "criticality": 1,
+        "windows": [
+          0
+        ],
+        "packages": [
+          {
+            "package": "p",
+            "version": "1.0.0"
+          }
+        ],
+        "last_scan_day": 0
+      }
+    }
+  },
+  {
+    "path": "/deployments/d0/scans",
+    "status": 200,
+    "response": {
+      "deployment": {
+        "deployment_id": "d0",
+        "team_id": "t",
+        "criticality": 1,
+        "windows": [
+          0
+        ],
+        "packages": [
+          {
+            "package": "p",
+            "version": "1.0.0"
+          }
+        ],
+        "last_scan_day": 0
+      }
+    }
+  },
+  {
+    "path": "/deployments/d:/scans",
+    "status": 200,
+    "response": {
+      "deployment": {
+        "deployment_id": "d:",
+        "team_id": "t",
+        "criticality": 1,
+        "windows": [
+          0
+        ],
+        "packages": [
+          {
+            "package": "p",
+            "version": "1.0.0"
+          }
+        ],
+        "last_scan_day": 0
+      }
+    }
+  },
+  {
+    "path": "/deployments/d_/scans",
+    "status": 200,
+    "response": {
+      "deployment": {
+        "deployment_id": "d_",
+        "team_id": "t",
+        "criticality": 1,
+        "windows": [
+          0
+        ],
+        "packages": [
+          {
+            "package": "p",
+            "version": "1.0.0"
+          }
+        ],
+        "last_scan_day": 0
+      }
+    }
+  },
+  {
+    "path": "/plans",
+    "status": 201,
+    "response": {
+      "plan": {
+        "day": 0,
+        "slots": 2,
+        "upgrades": [
+          {
+            "deployment_id": "d",
+            "package": "p",
+            "version": "2.0.0"
+          },
+          {
+            "deployment_id": "d-",
+            "package": "p",
+            "version": "2.0.0"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "path": "/exposures?limit=1",
+    "status": 200,
+    "response": {
+      "exposures": [
+        {
+          "deployment_id": "d",
+          "advisory_id": "a",
+          "package": "p",
+          "version": "1.0.0",
+          "opened_day": 0,
+          "fix_by": 180,
+          "exploited": false,
+          "overdue": false
+        }
+      ],
+      "has_more": true
+    }
+  },
+  {
+    "path": "/exposures?limit=1",
+    "status": 200,
+    "response": {
+      "exposures": [
+        {
+          "deployment_id": "d",
+          "advisory_id": "a",
+          "package": "p",
+          "version": "1.0.0",
+          "opened_day": 0,
+          "fix_by": 180,
+          "exploited": false,
+          "overdue": false
+        }
+      ],
+      "has_more": true
+    }
+  },
+  {
+    "path": "/exposures?limit=1&after=d/a",
+    "status": 200,
+    "response": {
+      "exposures": [
+        {
+          "deployment_id": "d-",
+          "advisory_id": "a",
+          "package": "p",
+          "version": "1.0.0",
+          "opened_day": 0,
+          "fix_by": 180,
+          "exploited": false,
+          "overdue": false
+        }
+      ],
+      "has_more": true
+    }
+  },
+  {
+    "path": "/exposures?limit=1&after=d-/a",
+    "status": 200,
+    "response": {
+      "exposures": [
+        {
+          "deployment_id": "d.",
+          "advisory_id": "a",
+          "package": "p",
+          "version": "1.0.0",
+          "opened_day": 0,
+          "fix_by": 180,
+          "exploited": false,
+          "overdue": false
+        }
+      ],
+      "has_more": true
+    }
+  },
+  {
+    "path": "/exposures?limit=1&after=d./a",
+    "status": 200,
+    "response": {
+      "exposures": [
+        {
+          "deployment_id": "d0",
+          "advisory_id": "a",
+          "package": "p",
+          "version": "1.0.0",
+          "opened_day": 0,
+          "fix_by": 180,
+          "exploited": false,
+          "overdue": false
+        }
+      ],
+      "has_more": true
+    }
+  },
+  {
+    "path": "/exposures?limit=1&after=d0/a",
+    "status": 200,
+    "response": {
+      "exposures": [
+        {
+          "deployment_id": "d:",
+          "advisory_id": "a",
+          "package": "p",
+          "version": "1.0.0",
+          "opened_day": 0,
+          "fix_by": 180,
+          "exploited": false,
+          "overdue": false
+        }
+      ],
+      "has_more": true
+    }
+  },
+  {
+    "path": "/exposures?limit=1&after=d:/a",
+    "status": 200,
+    "response": {
+      "exposures": [
+        {
+          "deployment_id": "d_",
+          "advisory_id": "a",
+          "package": "p",
+          "version": "1.0.0",
+          "opened_day": 0,
+          "fix_by": 180,
+          "exploited": false,
+          "overdue": false
+        }
+      ],
+      "has_more": false
+    }
+  },
+  {
+    "path": "/exposures?limit=1&after=d-/a",
+    "status": 200,
+    "response": {
+      "exposures": [
+        {
+          "deployment_id": "d.",
+          "advisory_id": "a",
+          "package": "p",
+          "version": "1.0.0",
+          "opened_day": 0,
+          "fix_by": 180,
+          "exploited": false,
+          "overdue": false
+        }
+      ],
+      "has_more": true
+    }
+  }
+]

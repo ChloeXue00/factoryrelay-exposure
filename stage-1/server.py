@@ -81,7 +81,7 @@ class H(BaseHTTPRequestHandler):
      a=after.split('/');check(len(a)==2)
      for x in a:name(x)
     if did!=None:check(did in s['deployments'] and (caller=='ops' or s['deployments'][did]['team_id']==caller[5:]),404,'not_found')
-    es=[expose(e) for k,e in sorted(s['exposures'].items()) if (after==None or tuple(k.split('/'))>tuple(after.split('/'))) and (did==None or e['deployment_id']==did) and (caller=='ops' or s['deployments'][e['deployment_id']]['team_id']==caller[5:])];return 200,dict(exposures=es[:lim],has_more=len(es)>lim)
+    es=[expose(e) for k,e in sorted(s['exposures'].items(),key=lambda item:(item[1]['deployment_id'],item[1]['advisory_id'])) if (after==None or tuple(k.split('/'))>tuple(after.split('/'))) and (did==None or e['deployment_id']==did) and (caller=='ops' or s['deployments'][e['deployment_id']]['team_id']==caller[5:])];return 200,dict(exposures=es[:lim],has_more=len(es)>lim)
    raise Error(404,'not_found')
   b=self.body()
   if p=='/releases':obj(b,['package','version','day']);name(b['package'],True);ver(b['version'])

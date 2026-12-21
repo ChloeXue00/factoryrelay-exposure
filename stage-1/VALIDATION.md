@@ -19,3 +19,9 @@ Implementation uses a serialized request lock and synchronous SQLite transaction
 Planner eligibility now requires at least one closed exposure, independently of its weight; weighted benefit remains the ranking criterion.
 
 Reproduce from result: `python3 stage-1/check_planner.py`. Passed zero and positive severity, zero slots, closed maintenance window, no fixing release, and scan nonmutation. `python3 -m py_compile stage-1/server.py` also passed. Independent verifier owns the official isolated harness retry; no duplicate harness run was started for this correction.
+
+## Exposure ordering correction
+
+Exposure response sorting now uses `(deployment_id, advisory_id)` tuples, matching the existing cursor comparison. Package lists already sort package strings directly; plan ties already compare deployment/package as separate tuple fields.
+
+`python3 stage-1/check_pagination.py` passed: verifier reproduction logic copied to builder-owned paths, then extended to traverse every page across d, d-, d., d0, d:, d_. No omissions or duplicates; severity-zero planning remains valid. Evidence: stage-1/builder-pagination-evidence.json. Original verifier files were preserved. Planner regression and compilation passed again. Official isolated harness remains verifier-owned.
