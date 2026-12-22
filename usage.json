@@ -1,0 +1,15 @@
+{
+  "workspace": "/Users/xuegao/Documents/ChatGPT/Project N7/hackathons/dark-factory-factoryrelay",
+  "sessions": 3,
+  "models": {
+    "gpt-6.1-sol": {
+      "input": 214863,
+      "cache_write": 0,
+      "cache_read": 4248659,
+      "output": 24886,
+      "first": "2026-12-21T05:56:17.006Z",
+      "last": "2026-12-21T06:19:11.463Z",
+      "sessions": 3
+    }
+  }
+}
